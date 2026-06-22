@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>// The Monday Tech Digest — Vol 01 · Issue 01</title>
+<meta name="description" content="Your weekly transmission from the frontlines of AI, Cloud, and the Modern Workplace.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#05060A; --card:#0B0D14; --line:rgba(255,255,255,0.08);
+    --cyan:#00E5FF; --magenta:#FF2E9A; --lime:#B6FF3C; --violet:#8B5CF6;
+    --text:#E6E8EE; --muted:#8A8FA3;
+  }
+  html,body{background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; scroll-behavior:smooth;}
+  .font-display{font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em;}
+  .font-mono{font-family:'JetBrains Mono',monospace;}
+  .grid-bg{
+    background-image:
+      linear-gradient(rgba(0,229,255,0.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,229,255,0.05) 1px,transparent 1px);
+    background-size:60px 60px;
+  }
+  .stars::before, .stars::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 60% 70%, rgba(0,229,255,0.7), transparent),
+      radial-gradient(1px 1px at 80% 20%, rgba(255,46,154,0.6), transparent),
+      radial-gradient(1px 1px at 30% 80%, rgba(182,255,60,0.5), transparent),
+      radial-gradient(1px 1px at 90% 50%, rgba(255,255,255,0.5), transparent);
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{ from{opacity:.3} to{opacity:.9} }
+  .scanline{
+    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0 2px, transparent 2px 4px);
+    pointer-events:none;
+  }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:1.25rem; transition:all .3s ease; }
+  .card:hover{ border-color:rgba(0,229,255,0.4); box-shadow:0 0 30px rgba(0,229,255,0.15), 0 0 60px rgba(139,92,246,0.08); transform:translateY(-3px);}
+  .card-magenta:hover{ border-color:rgba(255,46,154,0.5); box-shadow:0 0 30px rgba(255,46,154,0.18);}
+  .card-lime:hover{ border-color:rgba(182,255,60,0.5); box-shadow:0 0 30px rgba(182,255,60,0.18);}
+  .card-cyan:hover{ border-color:rgba(0,229,255,0.55); box-shadow:0 0 35px rgba(0,229,255,0.25);}
+  .card-violet:hover{ border-color:rgba(139,92,246,0.55); box-shadow:0 0 35px rgba(139,92,246,0.25);}
+  .eyebrow{ font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--cyan);}
+  .divider{ height:1px; background:linear-gradient(90deg,transparent,var(--cyan) 20%, var(--magenta) 50%, var(--violet) 80%, transparent); box-shadow:0 0 12px rgba(0,229,255,0.5);}
+  .neon-cyan{ color:var(--cyan); text-shadow:0 0 12px rgba(0,229,255,0.7);}
+  .neon-magenta{ color:var(--magenta); text-shadow:0 0 12px rgba(255,46,154,0.6);}
+  .neon-lime{ color:var(--lime); text-shadow:0 0 12px rgba(182,255,60,0.6);}
+  .neon-violet{ color:var(--violet); text-shadow:0 0 12px rgba(139,92,246,0.6);}
+  .hero-grad{
+    background: radial-gradient(60% 80% at 20% 30%, rgba(255,46,154,0.25), transparent 60%),
+                radial-gradient(50% 70% at 80% 60%, rgba(0,229,255,0.25), transparent 60%),
+                radial-gradient(40% 50% at 50% 100%, rgba(139,92,246,0.25), transparent 60%);
+    animation: huerot 18s ease-in-out infinite alternate;
+  }
+  @keyframes huerot{ from{filter:hue-rotate(0deg)} to{filter:hue-rotate(40deg)} }
+  .dropcap::first-letter{
+    float:left; font-family:'Space Grotesk',sans-serif; font-weight:900; font-size:5.5rem; line-height:1; padding:6px 14px 0 0;
+    background:linear-gradient(180deg,#00E5FF,#8B5CF6,#FF2E9A); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease;}
+  .reveal.in{ opacity:1; transform:translateY(0);}
+  #progress{ position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,#00E5FF,#FF2E9A,#B6FF3C); z-index:100; box-shadow:0 0 10px rgba(0,229,255,0.8);}
+  #toTop{ position:fixed; bottom:24px; right:24px; opacity:0; pointer-events:none; transition:opacity .3s; z-index:60;}
+  #toTop.show{ opacity:1; pointer-events:auto;}
+  .pill{ border:1px solid rgba(255,255,255,0.14); border-radius:999px; padding:4px 12px; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--muted);}
+  .h-pre{ color:var(--cyan); font-family:'JetBrains Mono',monospace; font-weight:500;}
+  .stat-num{ font-family:'Space Grotesk',sans-serif; font-weight:900; letter-spacing:-.04em;}
+  .img-fade{ mask-image:linear-gradient(180deg, #000 60%, transparent 100%); -webkit-mask-image:linear-gradient(180deg, #000 60%, transparent 100%);}
+  a.lnk{ color:var(--cyan); border-bottom:1px dashed rgba(0,229,255,0.4);}
+  a.lnk:hover{ color:var(--magenta); border-color:var(--magenta);}
+  .avatar{
+    width:120px; height:120px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:900; font-size:2.6rem;
+    letter-spacing:-0.02em; border:2px solid;
+  }
+  .av-cyan{ background:radial-gradient(circle at 30% 30%, rgba(0,229,255,0.3), rgba(0,229,255,0.05)); border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 30px rgba(0,229,255,0.4);}
+  .av-magenta{ background:radial-gradient(circle at 30% 30%, rgba(255,46,154,0.3), rgba(255,46,154,0.05)); border-color:var(--magenta); color:var(--magenta); box-shadow:0 0 30px rgba(255,46,154,0.4);}
+  .av-lime{ background:radial-gradient(circle at 30% 30%, rgba(182,255,60,0.3), rgba(182,255,60,0.05)); border-color:var(--lime); color:var(--lime); box-shadow:0 0 30px rgba(182,255,60,0.4);}
+  @keyframes ring{ 0%{box-shadow:0 0 0 0 rgba(0,229,255,0.5)} 70%{box-shadow:0 0 0 18px rgba(0,229,255,0)} 100%{box-shadow:0 0 0 0 rgba(0,229,255,0)}}
+  .pulse{ animation: ring 2.4s infinite; }
+  ::selection{ background:rgba(0,229,255,0.4); color:#000;}
+</style>
+
+</head>
+<body class="relative overflow-x-hidden">
+
+<div id="progress"></div>
+<div class="fixed inset-0 grid-bg opacity-40 pointer-events-none"></div>
+<div class="fixed inset-0 scanline opacity-60 pointer-events-none"></div>
+<div class="fixed inset-0 stars pointer-events-none"></div>
+
+<!-- NAV -->
+<nav class="sticky top-0 z-50 backdrop-blur-xl bg-black/40 border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-3 flex items-center justify-between">
+    <a href="#top" class="font-mono text-sm tracking-wider text-cyan-300">// THE_MONDAY.DIGEST</a>
+    <div class="hidden md:flex items-center gap-5 text-xs font-mono text-gray-300">
+      <a href="#headlines" class="hover:text-cyan-300">Headlines</a>
+      <a href="#ai" class="hover:text-cyan-300">AI</a>
+      <a href="#foundry" class="hover:text-cyan-300">Foundry</a>
+      <a href="#power" class="hover:text-cyan-300">Power Platform</a>
+      <a href="#dev" class="hover:text-cyan-300">Dev</a>
+      <a href="#numbers" class="hover:text-cyan-300">Numbers</a>
+      <a href="welcome.html" style="color:#FF2E9A">⚡ Welcome</a>
+    </div>
+    <div id="clock" class="font-mono text-[11px] text-gray-400 hidden sm:block">— : — : —</div>
+  </div>
+</nav>
+
+<!-- MASTHEAD -->
+<header id="top" class="relative">
+  <div class="absolute inset-0 hero-grad"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/40 to-black"></div>
+  <div class="relative max-w-7xl mx-auto px-5 md:px-8 pt-16 pb-24 md:pt-24 md:pb-32">
+    <div class="eyebrow mb-5">// VOL 01 · ISSUE 01 · 22.JUNE.2026</div>
+    <h1 class="font-display font-black text-5xl md:text-8xl leading-[0.95] tracking-tight">
+      THE <span class="neon-magenta">MONDAY</span><br/>
+      TECH <span class="neon-cyan">DIGEST</span><span class="neon-lime">.</span>
+    </h1>
+    <p class="mt-6 text-lg md:text-2xl text-gray-300 max-w-3xl font-light">
+      Your weekly transmission from the frontlines of <span class="text-white font-medium">AI</span>, <span class="text-white font-medium">Cloud</span>, and the <span class="text-white font-medium">Modern Workplace</span>.
+    </p>
+    <div class="flex flex-wrap gap-2 mt-8">
+      <span class="pill">⏱ 5-min read</span>
+      <span class="pill">📡 Curated weekly</span>
+      <span class="pill">⚙ For makers, architects &amp; consultants</span>
+    </div>
+    <div class="mt-10 flex items-center gap-4">
+      <a href="#editor" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-cyan-400/60 text-cyan-300 hover:bg-cyan-400/10 transition font-mono text-sm">▶ Start reading</a>
+      <span class="font-mono text-xs text-gray-500">Curated by <span class="text-cyan-300">//TEAM_MICROSOFT</span></span>
+    </div>
+  </div>
+  <div class="relative h-48 md:h-72 overflow-hidden img-fade">
+    <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1600&q=80" class="w-full h-full object-cover opacity-70" alt=""/>
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30"></div>
+  </div>
+</header>
+
+<!-- EDITOR'S NOTE -->
+<section id="editor" class="relative max-w-5xl mx-auto px-5 md:px-8 py-20 reveal">
+  <div class="eyebrow">// EDITOR_NOTE</div>
+  <h2 class="font-display font-black text-3xl md:text-5xl mt-3">Press <span class="neon-cyan">play</span> on the week.</h2>
+  <p class="dropcap mt-8 text-lg md:text-xl text-gray-300 leading-relaxed">
+    Welcome to the inaugural transmission of <em>The Monday Tech Digest</em> — your no-fluff, all-signal briefing on what's shifting in AI and the Microsoft cloud. Every Monday, we decode the announcements, model drops, and platform shifts that actually matter to people building real things. Pour the coffee. Hit scroll. Let's go.
+  </p>
+  <p class="mt-6 font-mono text-sm text-gray-500">— //TEAM_MICROSOFT</p>
+</section>
+
+<div class="divider max-w-7xl mx-auto"></div>
+
+<!-- TOP HEADLINES -->
+<section id="headlines" class="relative max-w-7xl mx-auto px-5 md:px-8 py-20 reveal">
+  <div class="flex items-end justify-between mb-10">
+    <div>
+      <div class="eyebrow">// THIS_WEEK</div>
+      <h2 class="font-display font-black text-3xl md:text-5xl mt-2"><span class="h-pre">//</span> Top Headlines</h2>
+    </div>
+    <span class="font-mono text-xs text-gray-500 hidden md:block">03 stories</span>
+  </div>
+  <div class="grid md:grid-cols-3 gap-6">
+    <article class="card overflow-hidden">
+      <div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover" alt=""/></div>
+      <div class="p-6">
+        <div class="eyebrow mb-2">// 18.JUN.2026</div>
+        <h3 class="font-display font-bold text-xl leading-snug">Microsoft 365 Copilot to Auto-Install on Eligible Windows 11 Devices</h3>
+        <p class="text-gray-400 text-sm mt-3">Rollout begins mid-June through mid-July. Admins must explicitly opt out; EEA users are exempt.</p>
+        <div class="flex items-center justify-between mt-5">
+          <span class="font-mono text-[11px] text-gray-500">SOURCE · Windows Latest</span>
+          <a href="https://www.windowslatest.com/" target="_blank" rel="noopener" class="text-cyan-300 text-sm font-mono">Read →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card card-magenta overflow-hidden">
+      <div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover" alt=""/></div>
+      <div class="p-6">
+        <div class="eyebrow mb-2" style="color:var(--magenta)">// 16.JUN.2026</div>
+        <h3 class="font-display font-bold text-xl leading-snug">Copilot Cowork Goes Globally Available</h3>
+        <p class="text-gray-400 text-sm mt-3">Agentic workspace for long-running, multi-step work. 50%+ of Fortune 500 already piloting. Consumption-based "Copilot Credits" pricing.</p>
+        <div class="flex items-center justify-between mt-5">
+          <span class="font-mono text-[11px] text-gray-500">SOURCE · Microsoft</span>
+          <a href="https://www.microsoft.com/en-us/microsoft-copilot/blog/" target="_blank" rel="noopener" class="text-sm font-mono" style="color:var(--magenta)">Read →</a>
+        </div>
+      </div>
+    </article>
+    <article class="card card-lime overflow-hidden">
+      <div class="h-48 overflow-hidden"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover" alt=""/></div>
+      <div class="p-6">
+        <div class="eyebrow mb-2" style="color:var(--lime)">// 09–12.JUN.2026</div>
+        <h3 class="font-display font-bold text-xl leading-snug">Claude Fable 5 Released — Then Suspended in 3 Days</h3>
+        <p class="text-gray-400 text-sm mt-3">Hit 80.3% on SWE-Bench Pro. Suspended June 12 under US export control directive.</p>
+        <div class="flex items-center justify-between mt-5">
+          <span class="font-mono text-[11px] text-gray-500">SOURCE · Anthropic</span>
+          <a href="https://www.anthropic.com/news" target="_blank" rel="noopener" class="text-sm font-mono" style="color:var(--lime)">Read →</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="divider max-w-7xl mx-auto"></div>
+
+<!-- AI SPOTLIGHT -->
+<section id="ai" class="relative max-w-7xl mx-auto px-5 md:px-8 py-20 reveal">
+  <div class="eyebrow">// FRONTIER_MODELS</div>
+  <h2 class="font-display font-black text-3xl md:text-5xl mt-2 mb-10"><span class="h-pre">//</span> AI Spotlight 🤖</h2>
+  <div class="grid lg:grid-cols-3 gap-6">
+    <article class="card overflow-hidden lg:col-span-2 relative">
+      <div class="h-80 md:h-96 overflow-hidden relative">
+        <img src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=1600&q=80" class="w-full h-full object-cover" alt=""/>
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+        <div class="absolute bottom-0 left-0 p-8">
+          <div class="eyebrow mb-2">// FEATURED</div>
+          <h3 class="font-display font-black text-3xl md:text-4xl leading-tight">Claude Fable 5 lands inside <span class="neon-cyan">Microsoft Foundry</span></h3>
+          <p class="text-gray-300 mt-3 max-w-2xl">Powering agents across GitHub Copilot &amp; Foundry Agent Service. Priced at <span class="text-white">$10 / M input</span> · <span class="text-white">$50 / M output</span>.</p>
+          <a href="https://azure.microsoft.com/en-us/blog/" target="_blank" rel="noopener" class="mt-4 inline-block font-mono text-sm neon-cyan">Read →</a>
+        </div>
+      </div>
+    </article>
+    <div class="grid gap-6">
+      <article class="card card-magenta p-6">
+        <div class="eyebrow mb-2" style="color:var(--magenta)">// 16.JUN.2026</div>
+        <h3 class="font-display font-bold text-xl">Claude inside Microsoft 365 Copilot Chat</h3>
+        <p class="text-gray-400 text-sm mt-2">Now selectable as a model across Web · Windows · Mac · iOS · Android.</p>
+        <a href="https://www.microsoft.com/en-us/microsoft-365/blog/" target="_blank" rel="noopener" class="mt-3 inline-block font-mono text-xs" style="color:var(--magenta)">Read →</a>
+      </article>
+      <article class="card card-lime p-6">
+        <div class="eyebrow mb-2" style="color:var(--lime)">// 12.JUN.2026</div>
+        <h3 class="font-display font-bold text-xl">Kimi K2.7 Code — Moonshot AI</h3>
+        <p class="text-gray-400 text-sm mt-2">New frontier model focused on advanced coding workloads.</p>
+        <a href="https://www.moonshot.ai/" target="_blank" rel="noopener" class="mt-3 inline-block font-mono text-xs" style="color:var(--lime)">Read →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="divider max-w-7xl mx-auto"></div>
+
+<!-- FOUNDRY -->
+<section id="foundry" class="relative max-w-7xl mx-auto px-5 md:px-8 py-20 reveal">
+  <div class="eyebrow">// PLATFORM_LAYER</div>
+  <h2 class="font-display font-black text-3xl md:text-5xl mt-2 mb-10"><span class="h-pre">//</span> Foundry &amp; Azure Corner ☁️</h2>
+  <div class="grid md:grid-cols-2 gap-6">
+    <a href="https://learn.microsoft.com/en-us/microsoft-365/" target="_blank" rel="noopener" class="card p-6 flex gap-5 block">
+      <div class="text-3xl neon-cyan">🧠</div>
+      <div>
+        <h3 class="font-display font-bold text-xl">Microsoft IQ — the context layer</h3>
+        <p class="text-gray-400 text-sm mt-2">GA this month across Copilot, Foundry, and Studio. <span class="text-cyan-300">Work IQ APIs went GA June 16.</span></p>
+        <p class="mt-3 font-mono text-xs neon-cyan">Read →</p>
+      </div>
+    </a>
+    <a href="https://azure.microsoft.com/en-us/products/ai-foundry/" target="_blank" rel="noopener" class="card card-magenta p-6 flex gap-5 block">
+      <div class="text-3xl neon-magenta">⚡</div>
+      <div>
+        <h3 class="font-display font-bold text-xl">Foundry Managed Compute</h3>
+        <p class="text-gray-400 text-sm mt-2">GPU PaaS for open-source &amp; custom AI models behind the same Foundry endpoint, SDKs, and bill.</p>
+        <p class="mt-3 font-mono text-xs" style="color:var(--magenta)">Read →</p>
+      </div>
+    </a>
+    <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/" target="_blank" rel="noopener" class="card card-lime p-6 flex gap-5 block">
+      <div class="text-3xl neon-lime">📊</div>
+      <div>
+        <h3 class="font-display font-bold text-xl">Benchmarks in Foundry (Preview)</h3>
+        <p class="text-gray-400 text-sm mt-2">Live June 15 — standardized model &amp; agent quality checks for evaluating your AI solutions.</p>
+        <p class="mt-3 font-mono text-xs" style="color:var(--lime)">Read →</p>
+      </div>
+    </a>
+    <a href="https://www.microsoft.com/en-us/research/" target="_blank" rel="noopener" class="card card-violet p-6 flex gap-5 block">
+      <div class="text-3xl neon-violet">🚀</div>
+      <div>
+        <h3 class="font-display font-bold text-xl">Microsoft Discovery — GA</h3>
+        <p class="text-gray-400 text-sm mt-2">Generally available for building &amp; governing agentic AI workflows at enterprise scale.</p>
+        <p class="mt-3 font-mono text-xs" style="color:var(--violet)">Read →</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="divider max-w-7xl mx-auto"></div>
+
+<!-- POWER PLATFORM -->
+<section id="power" class="relative max-w-7xl mx-auto px-5 md:px-8 py-20 reveal">
+  <div class="eyebrow">// LOW_CODE_OPS</div>
+  <h2 class="font-display font-black text-3xl md:text-5xl mt-2 mb-10"><span class="h-pre">//</span> Power Platform Pulse ⚡</h2>
+  <div class="grid lg:grid-cols-2 gap-6">
+    <article class="card p-7">
+      <div class="eyebrow mb-2">// AGENTS</div>
+      <h3 class="font-display font-bold text-2xl">Closed-Loop Learning for Power Apps MCP Agents</h3>
+      <p class="text-gray-400 mt-3">Every correction a user makes through the agent feed now <span class="text-white">persists as structured memory</span>. No pipelines. No retraining cycles. Over time, corrections consolidate into org-wide patterns the agent applies automatically.</p>
+      <a href="https://powerapps.microsoft.com/en-us/blog/" target="_blank" rel="noopener" class="mt-4 inline-block font-mono text-xs neon-cyan">Read →</a>
+    </article>
+    <article class="card card-magenta p-7">
+      <div class="eyebrow mb-2" style="color:var(--magenta)">// GOVERNANCE</div>
+      <h3 class="font-display font-bold text-2xl">Advanced Connector Policies — GA</h3>
+      <p class="text-gray-400 mt-3">Admins can now govern not just connectors, but <span class="text-white">which specific actions and AI tools</span> within them. Pairs with the expanded Power Platform Inventory for proactive governance at scale.</p>
+      <a href="https://learn.microsoft.com/en-us/power-platform/admin/" target="_blank" rel="noopener" class="mt-4 inline-block font-mono text-xs" style="color:var(--magenta)">Read →</a>
+    </article>
+    <article class="card card-lime p-7">
+      <div class="eyebrow mb-2" style="color:var(--lime)">// AUTHORING</div>
+      <h3 class="font-display font-bold text-2xl">Copilot Studio 2026 — Rebuilt from the Ground Up</h3>
+      <p class="text-gray-400 mt-3">New agentic orchestrator on a coding harness + CLI layer. Single-page authoring (<span class="text-white">9 → 4 tabs</span>). <span class="text-white">Skills</span> as reusable Markdown blocks, importable from GitHub Copilot Skills &amp; Claude Code Skills.</p>
+      <a href="https://www.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-studio" target="_blank" rel="noopener" class="mt-4 inline-block font-mono text-xs" style="color:var(--lime)">Read →</a>
+    </article>
+    <article class="card card-violet p-7">
+      <div class="eyebrow mb-2" style="color:var(--violet)">// AUTOMATION</div>
+      <h3 class="font-display font-bold text-2xl">'Run Power App' in Desktop Flows (Preview)</h3>
+      <p class="text-gray-400 mt-3">Power Automate desktop flows can now <span class="text-white">launch a Power App directly</span> as part of an automation sequence.</p>
+      <a href="https://powerautomate.microsoft.com/en-us/blog/" target="_blank" rel="noopener" class="mt-4 inline-block font-mono text-xs" style="color:var(--violet)">Read →</a>
+    </article>
+  </div>
+</section>
+
+<div class="divider max-w-7xl mx-auto"></div>
+
+<!-- TOOL OF THE WEEK -->
+<section class="relative max-w-7xl mx-auto px-5 md:px-8 py-20 reveal">
+  <div class="eyebrow">// TOOL_OF_THE_WEEK</div>
+  <h2 class="font-display font-black text-3xl md:text-5xl mt-2 mb-10"><span class="h-pre">//</span> Build something cool 🛠</h2>
+  <article class="card overflow-hidden grid md:grid-cols-2">
+    <div class="h-64 md:h-auto overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover" alt=""/>
+    </div>
+    <div class="p-8 md:p-10 flex flex-col justify-center">
+      <div class="eyebrow mb-3">// REFERENCE_APP</div>
+      <h3 class="font-display font-black text-3xl">Release Planner Code App</h3>
+      <p class="text-gray-300 mt-4">Built by the <span class="text-white">Power CAT team</span> using <span class="text-cyan-300">Power Apps Code Apps + React + custom connectors</span>. Search, filter, and track Microsoft release plans across Power Platform, Dynamics 365, and Copilot — in card, calendar, and timeline views.</p>
+      <p class="text-gray-500 text-sm mt-3 italic">Why it matters: a reference for building enterprise-grade React experiences inside Power Apps while integrating external APIs.</p>
+      <a href="https://github.com/microsoft/PowerCAT" target="_blank" rel="noopener" class="mt-6 inline-block px-5 py-2 rounded-full border border-lime-400/60 text-lime-300 hover:bg-lime-400/10 font-mono text-sm w-fit">▶ Try it</a>
+    </div>
+  </article>
+</section>
+
+<div class="divider max-w-7xl mx-auto"></div>
+
+<!-- DEV CORNER -->
+<section id="dev" class="relative max-w-7xl mx-auto px-5 md:px-8 py-20 reveal">
+  <div class="eyebrow">// DEV_CORNER</div>
+  <h2 class="font-display font-black text-3xl md:text-5xl mt-2 mb-10"><span class="h-pre">//</span> GitHub Copilot Highlights 🧑‍💻</h2>
+  <div class="card p-8 md:p-10">
+    <ul class="space-y-5">
+      <li class="flex gap-4 items-start"><span class="neon-cyan font-mono pt-1">►</span><div><a href="https://github.blog/changelog/" target="_blank" rel="noopener" class="text-white font-medium hover:text-cyan-300">Auto Mode in Copilot Chat</a> — <span class="text-gray-400">GA for all users (June 17).</span></div></li>
+      <li class="flex gap-4 items-start"><span class="neon-magenta font-mono pt-1">►</span><div><a href="https://github.com/features/copilot" target="_blank" rel="noopener" class="text-white font-medium" style="color:#fff">GitHub Copilot App</a> — <span class="text-gray-400">Generally available (June 17).</span></div></li>
+      <li class="flex gap-4 items-start"><span class="neon-lime font-mono pt-1">►</span><div><a href="https://azure.microsoft.com/en-us/blog/" target="_blank" rel="noopener" class="text-white font-medium">MAI-Code-1-Flash</a> — <span class="text-gray-400">Microsoft's small coding model now in Copilot CLI, GitHub Copilot app, Copilot Chat &amp; VS Code (June 18).</span></div></li>
+      <li class="flex gap-4 items-start"><span class="neon-violet font-mono pt-1">►</span><div><a href="https://github.blog/changelog/" target="_blank" rel="noopener" class="text-white font-medium">Cloud &amp; local sandboxes</a> for GitHub Copilot — <span class="text-gray-400">public preview (June 2).</span></div></li>
+      <li class="flex gap-4 items-start"><span class="neon-cyan font-mono pt-1">►</span><div><a href="https://github.blog/changelog/" target="_blank" rel="noopener" class="text-white font-medium">GitHub Agentic Workflows</a> — <span class="text-gray-400">public preview (June 11).</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider max-w-7xl mx-auto"></div>
+
+<!-- BY THE NUMBERS -->
+<section id="numbers" class="relative max-w-7xl mx-auto px-5 md:px-8 py-20 reveal">
+  <div class="eyebrow">// SIGNAL_METRICS</div>
+  <h2 class="font-display font-black text-3xl md:text-5xl mt-2 mb-10"><span class="h-pre">//</span> By the Numbers 📊</h2>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="card p-6 text-center">
+      <div class="stat-num text-5xl md:text-6xl neon-cyan">80.3<span class="text-3xl">%</span></div>
+      <p class="text-gray-400 text-sm mt-3">Claude Fable 5's SWE-Bench Pro score</p>
+    </div>
+    <div class="card p-6 text-center">
+      <div class="stat-num text-5xl md:text-6xl neon-magenta">50<span class="text-3xl">%+</span></div>
+      <p class="text-gray-400 text-sm mt-3">Fortune 500 piloting Copilot Cowork</p>
+    </div>
+    <div class="card p-6 text-center">
+      <div class="stat-num text-5xl md:text-6xl neon-lime">9→4</div>
+      <p class="text-gray-400 text-sm mt-3">Copilot Studio config tabs collapsed</p>
+    </div>
+    <div class="card p-6 text-center">
+      <div class="stat-num text-5xl md:text-6xl neon-violet">1.5M<span class="text-3xl">+</span></div>
+      <p class="text-gray-400 text-sm mt-3">Active Teams Rooms globally</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider max-w-7xl mx-auto"></div>
+
+<!-- WHAT MAKERS SHOULD WATCH -->
+<section class="relative max-w-5xl mx-auto px-5 md:px-8 py-20 reveal">
+  <div class="eyebrow">// READING_LIST</div>
+  <h2 class="font-display font-black text-3xl md:text-5xl mt-2 mb-10"><span class="h-pre">//</span> What Makers Should Watch 🎯</h2>
+  <div class="space-y-6">
+    <blockquote class="card p-6 border-l-4" style="border-left-color:var(--cyan)">
+      <p class="text-lg italic text-gray-200">"Closed-loop learning changes the economics of training agents — start mapping which workflows benefit most."</p>
+    </blockquote>
+    <blockquote class="card p-6 border-l-4" style="border-left-color:var(--magenta)">
+      <p class="text-lg italic text-gray-200">"Skills are now portable across GitHub Copilot, Claude Code, and Copilot Studio. Standardizing instruction libraries across tools is now realistic."</p>
+    </blockquote>
+    <blockquote class="card p-6 border-l-4" style="border-left-color:var(--lime)">
+      <p class="text-lg italic text-gray-200">"Consumption-based pricing (Copilot Credits) is becoming the norm for high-end agent workloads — model TCO carefully before pitching at scale."</p>
+    </blockquote>
+  </div>
+</section>
+
+<div class="divider max-w-7xl mx-auto"></div>
+
+<!-- LIGHTER SIDE -->
+<section class="relative max-w-7xl mx-auto px-5 md:px-8 py-20 reveal">
+  <div class="eyebrow">// LIGHTER_SIDE</div>
+  <h2 class="font-display font-black text-3xl md:text-5xl mt-2 mb-10"><span class="h-pre">//</span> Did You Know? ☕</h2>
+  <article class="card overflow-hidden grid md:grid-cols-5">
+    <div class="md:col-span-2 h-64 md:h-auto"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover" alt=""/></div>
+    <div class="md:col-span-3 p-8 md:p-12 flex items-center">
+      <p class="font-display text-2xl md:text-3xl leading-snug text-gray-100">
+        Anthropic released <span class="neon-cyan">Claude Fable 5</span> on June 9 — and <span class="neon-magenta">suspended it</span> on June 12. Three days of public availability for what may be the most capable model ever shipped.
+        <span class="block mt-4 text-gray-400 text-lg font-sans">AI release calendars now move on <em>government-policy timelines</em>, not product roadmaps.</span>
+      </p>
+    </div>
+  </article>
+</section>
+
+<div class="divider max-w-7xl mx-auto"></div>
+
+<!-- COMING NEXT -->
+<section class="relative max-w-5xl mx-auto px-5 md:px-8 py-20 reveal">
+  <div class="card p-8 md:p-12" style="border:1px solid rgba(0,229,255,0.35); box-shadow:0 0 30px rgba(0,229,255,0.1);">
+    <div class="eyebrow">// COMING_NEXT_MONDAY</div>
+    <h2 class="font-display font-black text-3xl md:text-4xl mt-3">Loading next week's drop… 📅</h2>
+    <ul class="mt-6 space-y-3 text-gray-300">
+      <li class="flex gap-3"><span class="neon-cyan font-mono">01</span> Deep dive: Microsoft IQ vs Work IQ vs Foundry IQ — what each actually does.</li>
+      <li class="flex gap-3"><span class="neon-magenta font-mono">02</span> Hands-on review: Copilot Studio's new single-page authoring experience.</li>
+      <li class="flex gap-3"><span class="neon-lime font-mono">03</span> Dynamics 365 — what's landing in 2026 Release Wave 1.</li>
+      <li class="flex gap-3"><span class="neon-violet font-mono">04</span> Governance corner: how Advanced Connector Policies change DLP strategy.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative border-t border-white/5 mt-10">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+    <h2 class="font-display font-black text-4xl md:text-6xl">
+      <span class="neon-cyan">//</span> END_OF_TRANSMISSION
+    </h2>
+    <p class="mt-5 text-gray-400 max-w-2xl">This digest is published every Monday. <span class="text-white">Bookmark this page.</span></p>
+    <p class="mt-2 font-mono text-xs text-gray-500">Curated by <span class="text-cyan-300">//TEAM_MICROSOFT</span></p>
+    <div class="divider my-10"></div>
+    <div class="grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="eyebrow mb-2">// SOURCES</div>
+        <p class="text-gray-400">Microsoft Azure Blog · Microsoft Power Platform Blog · Microsoft Learn · Anthropic · GitHub Changelog · AI Release Tracker · Digital Trends · Windows Latest.</p>
+      </div>
+      <div>
+        <div class="eyebrow mb-2">// JUMP</div>
+        <ul class="space-y-1 text-gray-300 font-mono text-xs">
+          <li><a href="#headlines" class="hover:text-cyan-300">→ Headlines</a></li>
+          <li><a href="#ai" class="hover:text-cyan-300">→ AI Spotlight</a></li>
+          <li><a href="#foundry" class="hover:text-cyan-300">→ Foundry &amp; Azure</a></li>
+          <li><a href="#power" class="hover:text-cyan-300">→ Power Platform</a></li>
+          <li><a href="#dev" class="hover:text-cyan-300">→ Dev Corner</a></li>
+          <li><a href="welcome.html" class="hover:text-cyan-300">→ Welcome Aboard</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="eyebrow mb-2">// META</div>
+        <p class="text-gray-400">VOL 01 · ISSUE 01<br/>Published 22.JUNE.2026<br/>© 2026 //TEAM_MICROSOFT</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Back to top" class="px-4 py-3 rounded-full bg-black/70 backdrop-blur border border-cyan-400/40 text-cyan-300 font-mono text-sm hover:bg-cyan-400/10">↑ TOP</button>
+
+<script>
+  const pb = document.getElementById('progress');
+  document.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    if(pb) pb.style.width = pct + '%';
+    const tt = document.getElementById('toTop');
+    if(tt) tt.classList.toggle('show', h.scrollTop > 600);
+  });
+  const tt = document.getElementById('toTop');
+  if(tt) tt.onclick = () => window.scrollTo({top:0, behavior:'smooth'});
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+  }));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  const clk = document.getElementById('clock');
+  if(clk){
+    function tick(){
+      const d = new Date();
+      const opts = { hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false, timeZone:'Asia/Kolkata' };
+      const t = new Intl.DateTimeFormat('en-GB', opts).format(d);
+      clk.textContent = `MON · 22.JUN.2026 · ${t} IST`;
+    }
+    tick(); setInterval(tick, 1000);
+  }
+</script>
+
+</body>
+</html>
